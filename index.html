@@ -3,9 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A192F">
+    <meta name="description" content="H.A.L.O. — 인류의 수호막. 기관 소개, 연혁, 각성자와 게이트 시스템 안내.">
     <title>H.A.L.O. | 인류의 수호막</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Noto+Sans+KR:wght@300;500;700&display=swap" rel="stylesheet">
     <style>
+        html { scroll-behavior: smooth; }
+        :focus-visible { outline: 2px solid #D4AF37; outline-offset: 4px; }
+        .skip-link { position: fixed; top: -90px; left: 12px; z-index: 3000; padding: 12px 16px; background: #D4AF37; color: #050d1a; font-weight: 700; }
+        .skip-link:focus { top: 12px; }
+        img { display: block; max-width: 100%; }
         /* [1. 전역 스타일 및 변수] */
         :root {
             --ivory: #FDFDFD;
@@ -54,7 +61,7 @@
 
         /* [3. 히어로 섹션] */
         .hero-section {
-            position: relative; width: 100%; height: 100vh;
+            position: relative; width: 100%; min-height: 100vh; min-height: 100svh;
             display: flex; align-items: center; justify-content: center;
             overflow: hidden;
         }
@@ -64,7 +71,7 @@
             content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
             background: linear-gradient(to bottom, rgba(10, 25, 47, 0.4), rgba(10, 25, 47, 0.7)); 
         }
-        .hero-content { text-align: center; z-index: 1; }
+        .hero-content { text-align: center; z-index: 1; width: 100%; padding: 105px 24px 65px; }
         .hero-content h1 { font-size: 5rem; font-weight: 800; letter-spacing: 18px; margin-bottom: 15px; }
         .hero-content p { font-size: 1.5rem; letter-spacing: 6px; color: var(--gold); font-weight: 300; }
 
@@ -98,6 +105,61 @@
 
         footer { padding: 60px 10%; background-color: #050d1a; text-align: center; font-size: 12px; opacity: 0.4; letter-spacing: 2px; }
 
+
+        /* 홈 화면 모바일/태블릿 및 접근성 보완 */
+        .hero-content h1 { text-shadow: 0 10px 45px rgba(0,0,0,.35); }
+        .hero-content p { max-width: 700px; margin-inline: auto; }
+        .hero-cta { display: inline-flex; align-items: center; justify-content: center; margin-top: 32px; min-height: 48px; padding: 12px 25px; color: var(--gold); border: 1px solid rgba(212,175,55,.7); background: rgba(5,13,26,.58); font-size: 13px; letter-spacing: .1em; font-weight: 700; text-decoration: none; transition: color .2s, background .2s; }
+        .hero-cta:hover { color: var(--dark-navy); background: var(--gold); }
+        .value-card { min-width: 0; }
+        .history-item p { max-width: 260px; margin-inline: auto; }
+        .guardians-link { display: inline-flex; min-height: 48px; padding: 14px 26px; align-items: center; justify-content: center; color: var(--ivory); background: var(--navy); border: 1px solid var(--navy); font-size: 13px; font-weight: 700; text-decoration: none; transition: background .2s, color .2s; }
+        .guardians-link:hover { color: var(--navy); background: transparent; }
+        .image-side img { height: 100%; }
+        .mobile-menu-btn { min-height: 44px; min-width: 44px; }
+        @media (max-width: 1100px) and (min-width: 769px) {
+          .nav-menu { gap: 20px; }
+          .values-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+          .value-card:last-child { grid-column: 1/-1; }
+          .image-side { width: 100%; height: 470px; }
+        }
+        @media (max-width: 768px) {
+          .halo-header { height: 68px; }
+          .nav-container { min-height: 68px; }
+          .nav-menu { top: 68px; max-height: calc(100svh - 68px); overflow-y: auto; box-shadow: 0 16px 25px rgba(0,0,0,.25); }
+          .nav-menu a { display: block; min-height: 44px; padding: 10px 4px; font-size: 14px; }
+          .hero-section { min-height: 80svh; }
+          .hero-content { padding: 105px 20px 70px; }
+          .hero-content h1 { font-size: clamp(2.2rem,11vw,4rem) !important; letter-spacing: .13em !important; }
+          .hero-content p { font-size: clamp(.87rem,3.4vw,1.1rem) !important; letter-spacing: .07em !important; line-height: 1.8; }
+          .hero-cta { margin-top: 25px; width: min(100%,290px); }
+          .concept-section, .history-grid-section, .guardians-section { padding: 72px 20px !important; }
+          .values-grid { display: grid; grid-template-columns: 1fr; gap: 14px !important; margin-top: 38px !important; }
+          .value-card { padding: 27px 22px !important; }
+          .value-card h3 { font-size: 1.3rem; margin-bottom: 12px; }
+          .history-heading { font-size: clamp(1.5rem,6vw,2.25rem) !important; letter-spacing: .08em !important; }
+          .history-fixed-grid { position: relative; gap: 0 !important; text-align: left !important; }
+          .history-fixed-grid::before { content: ""; position: absolute; left: 5px; top: 11px; bottom: 24px; width: 1px; background: rgba(212,175,55,.28); }
+          .history-item { text-align: left; padding: 0 0 30px 28px; }
+          .history-item:last-child { padding-bottom: 0; }
+          .history-node { position: absolute; left: 0; margin: 9px 0 0 !important; width: 11px; height: 11px; }
+          .history-item h3 { margin-bottom: 6px; font-size: 1.25rem; }
+          .history-item p { max-width: 100%; margin: 0; }
+          .guardians-container { align-items: stretch; }
+          .guardians-link { width: min(100%,320px); }
+          .image-side { height: 290px !important; width: 100%; }
+          footer { padding: 38px 22px; letter-spacing: .08em; line-height: 1.8; }
+        }
+        @media (max-width: 380px) {
+          .brand-name { letter-spacing: 2px; }
+          .hero-content h1 { font-size: 2.2rem !important; }
+          .hero-content p { letter-spacing: .03em !important; }
+          .concept-header h2 { font-size: 1.5rem !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          html { scroll-behavior: auto; }
+          *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
         /* [모바일 사이드바 버튼 숨김] */
         .mobile-menu-btn { display: none; } 
 
@@ -144,14 +206,15 @@
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">본문으로 바로가기</a>
 
     <header class="halo-header">
         <nav class="nav-container">
-            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <button class="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-controls="navMenu" aria-expanded="false" onclick="toggleMenu()">☰</button>
             
             <a href="index.html" class="brand-name">H.A.L.O.</a>
             
-            <ul class="nav-menu" id="navMenu">
+            <ul class="nav-menu" id="navMenu" aria-label="주 메뉴">
                 <li><a href="index.html" style="color: var(--gold); opacity: 1;">소개</a></li>
                 <li><a href="system.html">시스템 가이드</a></li>
                 <li><a href="divisions.html">부서 및 조직 안내</a></li>
@@ -164,15 +227,16 @@
         </nav>
     </header>
 
-    <main class="hero-section">
-        <div class="image-placeholder-a"><img src="https://i.postimg.cc/76496Jp9/baegyeong-A.png" alt="HALO Core HQ"></div>
+    <main class="hero-section" id="main-content">
+        <div class="image-placeholder-a"><img src="https://i.postimg.cc/76496Jp9/baegyeong-A.png" alt="H.A.L.O. 본부 전경" fetchpriority="high"></div>
         <div class="hero-content">
             <h1>H.A.L.O.</h1>
             <p>세상을 밝히는 고결한 빛, 인류의 수호막</p>
+            <a class="hero-cta" href="#concept">H.A.L.O. 알아보기 ↓</a>
         </div>
     </main>
 
-    <section class="concept-section">
+    <section class="concept-section" id="concept">
         <div class="concept-header">
             <h2>CORE CONCEPT</h2>
             <p>우리는 단순히 이형의 존재를 막는 것을 넘어, 각성자와 시민이 함께 찬란한 미래를 설계할 수 있는 완벽한 질서를 지향합니다.</p>
@@ -186,7 +250,7 @@
 
     <section class="history-grid-section">
         <div style="text-align: center; margin-bottom: 70px;">
-            <h2 style="font-size: 2.5rem; color: var(--gold); letter-spacing: 5px; font-weight: 800;">HISTORY OF H.A.L.O.</h2>
+            <h2 class="history-heading" style="font-size: 2.5rem; color: var(--gold); letter-spacing: 5px; font-weight: 800;">HISTORY OF H.A.L.O.</h2>
         </div>
         <div class="history-fixed-grid">
             <div class="history-line"></div>
@@ -218,26 +282,30 @@
             <div class="text-side">
                 <h2>LUMINOUS GUARDIANS</h2>
                 <p>H.A.L.O.의 심장, 각성자 요원들은 시민들의 존경을 받는 영웅이자 수호자입니다. 고결한 정신은 인류가 맞이할 내일의 희망이 됩니다.</p>
-                <a href="system.html" class="reg-btn" style="background: var(--navy); color: var(--ivory); padding: 15px 35px; width: auto; display: inline-block !important;">가이드라인 확인</a>
+                <a href="system.html" class="guardians-link">가이드라인 확인</a>
             </div>
-            <div class="image-side"><img src="https://i.imgur.com/pQB5kHp.png" alt="Guardians Silhouette"></div>
+            <div class="image-side"><img src="https://i.imgur.com/pQB5kHp.png" alt="H.A.L.O. 수호 요원 이미지" loading="lazy" decoding="async"></div>
         </div>
     </section>
 
     <footer>&copy; 2026 H.A.L.O. ALL RIGHTS RESERVED.</footer>
 
     <script>
-        function toggleMenu() {
-            const menu = document.getElementById("navMenu");
-            menu.classList.toggle("active");
-            
-            const btn = document.querySelector(".mobile-menu-btn");
-            if (menu.classList.contains("active")) {
-                btn.innerHTML = "✕";
-            } else {
-                btn.innerHTML = "☰";
-            }
+        const menu = document.getElementById("navMenu");
+        const menuButton = document.querySelector(".mobile-menu-btn");
+        function setMenu(open) {
+          menu.classList.toggle("active", open);
+          menuButton.setAttribute("aria-expanded", String(open));
+          menuButton.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+          menuButton.textContent = open ? "✕" : "☰";
         }
+        function toggleMenu() { setMenu(!menu.classList.contains("active")); }
+        document.addEventListener("keydown", event => { if (event.key === "Escape") setMenu(false); });
+        document.addEventListener("click", event => {
+          if (!menu.contains(event.target) && !menuButton.contains(event.target)) setMenu(false);
+        });
+        menu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
+        window.addEventListener("resize", () => { if (window.innerWidth > 768) setMenu(false); });
     </script>
 </body>
 </html>
