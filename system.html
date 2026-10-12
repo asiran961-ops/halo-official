@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H.A.L.O. | 시스템 가이드</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Noto+Sans+KR:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* [1. 전역 스타일 및 변수] */
+        :root {
+            --ivory: #FDFDFD;
+            --navy: #0A192F;
+            --gold: #D4AF37;
+            --dark-navy: #050d1a;
+            --line-gold: rgba(212, 175, 55, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Montserrat', 'Noto Sans KR', sans-serif; 
+            background-color: var(--navy); 
+            color: var(--ivory);
+            overflow-x: hidden;
+            line-height: 1.6;
+            word-break: keep-all;
+        }
+
+        /* [2. 표준 헤더] */
+        .halo-header {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 80px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(10, 25, 47, 0.9);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            z-index: 2000;
+        }
+        .nav-container { 
+            width: 100%; max-width: 1440px; padding: 0 40px; 
+            display: flex; justify-content: space-between; align-items: center; 
+        }
+        .brand-name { font-weight: 800; color: var(--gold); letter-spacing: 5px; font-size: 22px; text-decoration: none; flex-shrink: 0; }
+        .nav-menu { display: flex; list-style: none; gap: 40px; }
+        .nav-menu a { text-decoration: none; color: var(--ivory); font-size: 15px; font-weight: 500; transition: 0.3s; opacity: 0.8; }
+        .nav-menu a:hover { color: var(--gold); opacity: 1; }
+
+        .user-area { width: 160px; display: flex; justify-content: flex-end; }
+        .reg-btn { 
+            display: none !important;
+            width: 160px; background: transparent; color: var(--ivory); border: 1px solid var(--gold); 
+            padding: 10px 0; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 1px;
+            transition: 0.3s; display: inline-block; text-align: center;
+        }
+
+        /* [3. 히어로 및 탭 메뉴] */
+        .sys-hero { padding: 180px 40px 60px; text-align: center; background: var(--dark-navy); }
+        .sys-hero h1 { font-size: 3.5rem; letter-spacing: 12px; color: var(--gold); font-weight: 800; margin-bottom: 40px; }
+        .tab-menu { display: flex; justify-content: center; gap: 20px; }
+        .tab-btn { background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 15px 40px; font-family: inherit; font-weight: 800; cursor: pointer; transition: 0.4s; }
+        .tab-btn.active { background: var(--gold); color: var(--navy); }
+
+        .tab-content { display: none; padding: 100px 0; }
+        .tab-content.active { display: block; animation: fadeIn 0.8s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* [4. 각성자 정보 스타일] */
+        .grade-dist { margin-bottom: 120px; text-align: center; width: 100%; padding: 0 10%; }
+        .grade-dist h2 { font-size: 2rem; color: var(--gold); margin-bottom: 60px; letter-spacing: 2px; opacity: 0.8; }
+        .dist-chart { display: flex; justify-content: space-around; align-items: flex-end; height: 250px; max-width: 1000px; margin: 0 auto; border-bottom: 2px solid var(--line-gold); padding-bottom: 0; }
+        .bar-col { display: flex; flex-direction: column; align-items: center; flex: 1; max-width: 80px; }
+        .bar-wrap { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 200px; width: 100%; }
+        .bar-val { font-weight: 800; font-size: 16px; color: var(--gold); margin-bottom: 8px; }
+        .bar-body { width: 100%; background: linear-gradient(to top, var(--gold), #f3e5ab); box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); border-radius: 4px 4px 0 0; }
+        .bar-label { margin-top: 15px; font-weight: 800; font-size: 16px; color: var(--gold); letter-spacing: 1px; }
+
+        /* [5. 카드 및 그리드 레이아웃] */
+        .dual-card-container, .gate-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; max-width: 1440px; margin: 0 auto; padding: 0 40px; }
+        .dual-card, .gate-card { background: rgba(253, 253, 253, 0.02); border: 1px solid var(--line-gold); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; margin-bottom: 20px; }
+        .dual-img-split, .gate-img { display: flex; height: 450px; border-bottom: 1px solid var(--line-gold); overflow: hidden; }
+        .img-half { flex: 1; position: relative; overflow: hidden; background: #000; border-right: 1px solid var(--line-gold); }
+        .img-half img, .gate-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; transition: 0.5s; }
+        .img-half:hover img, .gate-card:hover .gate-img img { opacity: 1; transform: scale(1.05); }
+        .img-label { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(10, 25, 47, 0.9); color: var(--gold); padding: 8px 20px; font-size: 12px; font-weight: 800; border: 1px solid var(--gold); }
+        .dual-text, .gate-text { padding: 35px; flex-grow: 1; }
+        .dual-text h3, .gate-text h3 { color: var(--gold); font-size: 1.8rem; margin-bottom: 15px; letter-spacing: 2px; }
+        .divider { width: 100%; height: 1px; background: rgba(253, 253, 253, 0.1); margin-bottom: 20px; }
+        .dual-text p, .gate-text p { font-size: 0.95rem; opacity: 0.8; line-height: 1.8; }
+        .rank-tag { display: inline-block; padding: 5px 12px; background: var(--gold); color: var(--navy); font-weight: 800; font-size: 11px; margin-bottom: 15px; }
+
+        /* [6. 위협 정보 전용 스타일] */
+        .variant-box {
+            max-width: 1440px; margin: 0 auto 60px; padding: 40px; text-align: center;
+            background: rgba(255, 77, 77, 0.03); border-left: 5px solid #ff4d4d;
+        }
+        .variant-box strong { display: block; margin-bottom: 15px; }
+        .section-title {
+            max-width: 1440px; margin: 0 auto 30px; padding: 0 40px;
+            font-size: 1.5rem; letter-spacing: 2px; font-weight: 800; text-align: left;
+        }
+
+        /* [7. 역사 로그 카드 전용] */
+        .history-card { background: var(--dark-navy); border: 1px solid var(--gold); padding: 35px; display: flex; flex-direction: column; }
+        .dash-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+        .dash-item { padding: 12px; border-left: 3px solid rgba(212, 175, 55, 0.2); cursor: pointer; transition: 0.3s; background: rgba(253, 253, 253, 0.02); }
+        .dash-item.active { border-left-color: var(--gold); background: rgba(212, 175, 55, 0.1); }
+        .dash-item strong { display: block; font-size: 14px; color: var(--gold); }
+        .dash-item span { font-size: 11px; opacity: 0.5; }
+        .dash-detail { padding-top: 15px; border-top: 1px solid var(--line-gold); }
+        .dash-detail h4 { font-size: 1.1rem; color: var(--ivory); margin-bottom: 8px; }
+        .dash-detail p { font-size: 0.85rem; opacity: 0.6; line-height: 1.6; }
+
+        footer { padding: 60px 10%; background-color: #050d1a; text-align: center; font-size: 12px; opacity: 0.4; letter-spacing: 2px; }
+
+        .mobile-menu-btn { display: none; } 
+
+        /* ======== [모바일 최적화 패치] ======== */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block; background: none; border: none; color: var(--gold);
+                font-size: 24px; cursor: pointer; order: -1; margin-right: 15px;
+            }
+            .nav-container { display: flex; align-items: center; justify-content: flex-start; padding: 0 20px; }
+            .brand-name { flex-grow: 1; text-align: left; font-size: 18px !important; }
+            .nav-menu {
+                display: none; position: fixed; top: 80px; left: 0; width: 100%;
+                background: rgba(10, 25, 47, 0.98); flex-direction: column;
+                padding: 30px; border-bottom: 1px solid var(--line-gold); z-index: 1500;
+            }
+            .nav-menu.active { display: flex !important; } 
+            .nav-menu li { margin: 15px 0; border-bottom: 1px solid rgba(212, 175, 55, 0.1); padding-bottom: 10px; }
+            
+            .user-area { display: none; }
+
+            .sys-hero { padding: 120px 20px 30px !important; }
+            .sys-hero h1 { font-size: 2rem !important; letter-spacing: 5px !important; }
+            .tab-menu { flex-direction: column; padding: 0 20px; gap: 10px; }
+            .tab-btn { width: 100%; font-size: 13px; padding: 15px; }
+
+            /* [수정 1] E/F 라벨 줄바꿈 방지 및 차트 레이아웃 조정 */
+            .dist-chart { height: 180px !important; }
+            .bar-col { max-width: 42px !important; } /* 칸 너비 미세 상향 */
+            .bar-label { font-size: 11px !important; margin-top: 10px; } /* 폰트 크기 하향 */
+            .bar-val { font-size: 12px !important; }
+
+            .dual-card-container, .gate-grid { padding: 0 20px !important; grid-template-columns: 1fr !important; }
+            .dual-img-split, .gate-img { height: 350px !important; }
+
+            /* [수정 2] 왼쪽 쏠림 현상 방지를 위한 중앙 정렬 및 여백 조정 */
+            .dual-text { padding: 30px 20px !important; text-align: center; } 
+            .divider { margin: 0 auto 20px; } /* 구분선 중앙 정렬 */
+
+            .variant-box { padding: 25px 20px !important; margin-bottom: 40px !important; }
+            .section-title { padding: 0 20px !important; font-size: 1.2rem !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="halo-header">
+        <nav class="nav-container">
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <a href="index.html" class="brand-name">H.A.L.O.</a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">소개</a></li>
+                <li><a href="system.html" style="color: var(--gold); opacity: 1;">시스템 가이드</a></li>
+                <li><a href="divisions.html">부서 및 조직 안내</a></li>
+                <li><a href="facilities.html">주요 시설</a></li>
+            </ul>
+            <div class="user-area"><a href="register.html" class="reg-btn">요원증 발급하기</a></div>
+        </nav>
+    </header>
+
+    <main class="sys-hero">
+        <h1>SYSTEM GUIDE</h1>
+        <div class="tab-menu">
+            <button class="tab-btn active" onclick="openTab('awakened')">각성자 정보</button>
+            <button class="tab-btn" onclick="openTab('gate')">게이트 정보</button>
+            <button class="tab-btn" onclick="openTab('villain')">위협 정보</button>
+        </div>
+    </main>
+
+    <div id="awakened" class="tab-content active">
+        <section class="grade-dist">
+            <h2>Awakened Grade Distribution</h2>
+            <div class="dist-chart">
+                <div class="bar-col"><div class="bar-wrap"><div class="bar-val">1%</div><div class="bar-body" style="height: 2%;"></div></div><div class="bar-label">S+</div></div>
+                <div class="bar-col"><div class="bar-wrap"><div class="bar-val">3%</div><div class="bar-body" style="height: 5%;"></div></div><div class="bar-label">S</div></div>
+                <div class="bar-col"><div class="bar-wrap"><div class="bar-val">10%</div><div class="bar-body" style="height: 10%;"></div></div><div class="bar-label">A</div></div>
+                <div class="bar-col"><div class="bar-wrap"><div class="bar-val">16%</div><div class="bar-body" style="height: 45%;"></div></div><div class="bar-label">B</div></div>
+                <div class="bar-col"><div class="bar-wrap"><div class="bar-val">35%</div><div class="bar-body" style="height: 90%;"></div></div><div class="bar-label">C</div></div>
+                <div class="bar-col"><div class="bar-wrap"><div class="bar-val">20%</div><div class="bar-body" style="height: 55%;"></div></div><div class="bar-label">D</div></div>
+                <div class="bar-col"><div class="bar-wrap"><div class="bar-val">15%</div><div class="bar-body" style="height: 30%;"></div></div><div class="bar-label">E / F</div></div>
+            </div>
+        </section>
+        <div class="dual-card-container">
+            <div class="dual-card">
+                <div class="dual-img-split"><div class="img-half"><img src="https://i.imgur.com/Tz95OwZ.jpeg"><div class="img-label">남성</div></div><div class="img-half"><img src="https://i.imgur.com/RQYTo95.jpeg"><div class="img-label">여성</div></div></div>
+                <div class="dual-text"><h3>SENTINEL</h3><div class="divider"></div><p>초월적인 신체 능력과 고유 이능을 각성한 인류의 창입니다. 힘의 대가로 파장이 오염되며 가이드의 정화 없이는 폭주 위험을 안고 살아갑니다.</p></div>
+            </div>
+            <div class="dual-card">
+                <div class="dual-img-split"><div class="img-half"><img src="https://i.imgur.com/wuR0hhh.png"><div class="img-label">남성</div></div><div class="img-half"><img src="https://i.imgur.com/lTnWVlS.png"><div class="img-label">여성</div></div></div>
+                <div class="dual-text"><h3>GUIDE</h3><div class="divider"></div><p>센티넬의 오염된 파장을 정화하는 인류의 방패입니다. 전장의 최전선에서 센티넬이 폭주하지 않도록 지탱하는 핵심적 위치에 있습니다.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="gate" class="tab-content">
+        <div class="gate-grid">
+            <div class="gate-card" style="border-color: #ff0000;"><div class="gate-img"><img src="https://i.imgur.com/tMmz8T7.jpeg"></div><div class="gate-text"><span class="rank-tag" style="background:#ff0000; color:white;">EX-CLASS</span><h3>세계관 붕괴급 심연</h3><p>물리 법칙이 무시되는 절대 금기 구역입니다. 아스트라이아 서버의 측정 범위를 벗어난 초월적 존재가 관측됩니다.</p></div></div>
+            <div class="gate-card"><div class="gate-img"><img src="https://i.imgur.com/7zEnefY.jpeg"></div><div class="gate-text"><span class="rank-tag">S-CLASS (CALAMITY)</span><h3>국가 멸망급 재해</h3><p>광역 파괴를 동반하는 최악의 위협입니다. 정예 S급 요원 다수가 투입되어야 간신히 억제가 가능합니다.</p></div></div>
+            <div class="gate-card" style="border-color: #9c27b0;"><div class="gate-img"><img src="https://i.imgur.com/bCDSqh1.jpeg"></div><div class="gate-text"><span class="rank-tag" style="background:#9c27b0; color:white;">VARIABLE</span><h3>불규칙 변이 게이트</h3><p>내부 에너지 밀도 불안정으로 작전 중 등급이 실시간 급상승합니다. 가장 많은 사상자가 발생하는 위험 유형입니다.</p></div></div>
+            <div class="gate-card"><div class="gate-img"><img src="https://i.imgur.com/OyIzEkF.jpeg"></div><div class="gate-text"><span class="rank-tag" style="background:#E53935; color:white;">A-CLASS (DISASTER)</span><h3>도시 파괴급 위협</h3><p>상급 이형들이 군집을 이뤄 출현합니다. 분과 통합 대응팀의 파견이 원칙인 재난 등급입니다.</p></div></div>
+            <div class="gate-card" style="border-color: #00bcd4;"><div class="gate-img"><img src="https://i.imgur.com/Bj5T2F6.jpeg"></div><div class="gate-text"><span class="rank-tag" style="background:#00bcd4; color:white;">PSEUDO (MENTAL)</span><h3>정신 오염 특화 구역</h3><p>물리적 공격보다 요원의 정신 파장을 직접 공격합니다. 가이드의 '멘탈 쉴딩'이 작전의 핵심입니다.</p></div></div>
+            <div class="gate-card"><div class="gate-img"><img src="https://i.imgur.com/TbyD8Fr.jpeg"></div><div class="gate-text"><span class="rank-tag" style="background:#FB8C00; color:white;">B-CLASS (DANGER)</span><h3>지역 위협 수준</h3><p>인구 밀집 지역 발생 시 치명적인 피해를 입힙니다. 정예 요원들의 일상적인 소탕 및 관리 대상입니다.</p></div></div>
+            <div class="gate-card"><div class="gate-img"><img src="https://i.imgur.com/F92M7s7.jpeg"></div><div class="gate-text"><span class="rank-tag" style="background:#43A047; color:white;">C~F CLASS</span><h3>표준 관리 범위</h3><p>아스트라이아 시스템에 의해 99.9% 억제되는 구역입니다. 신입 요원들의 실전 교육 장소로 활용됩니다.</p></div></div>
+            <div class="gate-card history-card">
+                <h3 style="color: var(--gold); font-size: 1.5rem; margin-bottom: 20px;">HISTORICAL LOGS</h3>
+                <div class="dash-list">
+                    <div class="dash-item active" onclick="showLog(this, 'void')"><strong>2X08. 03</strong><span>SEOUL VOID</span></div>
+                    <div class="dash-item" onclick="showLog(this, 'eclipse')"><strong>2X22. 09</strong><span>AZURE ECLIPSE</span></div>
+                    <div class="dash-item" onclick="showLog(this, 'whisper')"><strong>2X25. 12</strong><span>PHANTOM WHISPER</span></div>
+                </div>
+                <div class="dash-detail" id="log-detail">
+                    <h4>서울 보이드 사건</h4>
+                    <p>2X08년 발생한 최초의 S급 게이트입니다. 당시 미비한 가이딩 체계로 인해 투입 요원의 60%가 폭주한 기록입니다.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="villain" class="tab-content">
+        <div class="variant-box">
+            <strong style="color: #ff4d4d; font-size: 1.5rem;">THREAT DEFINITION</strong>
+            <p style="font-size: 1.2rem; opacity: 0.9;">
+                "H.A.L.O.가 정의하는 빌런은 <strong style="color: var(--gold);">폭주 이후 이형과 동화되기 시작했거나, 자의로 본부의 통제를 벗어나 적이 된 각성자</strong>들을 모두 포함합니다."
+            </p>
+        </div>
+        <h2 class="section-title">VILLAIN ANALYSIS</h2>
+        <div class="dual-card-container">
+            <div class="dual-card" style="border-color: #ff4d4d;">
+                <div class="dual-img-split" style="height: 450px;"><div class="img-half"><img src="https://i.imgur.com/mmnnZX9.png"><div class="img-label" style="color:#ff4d4d;">CORRUPTED</div></div><div class="img-half"><img src="https://i.imgur.com/0EF7Eic.jpeg"><div class="img-label" style="color:#ff4d4d;">ASSIMILATED</div></div></div>
+                <div class="dual-text"><h3 style="color:#ff4d4d;">CORRUPTED AWAKENER</h3><div class="divider"></div><p>파장 오염도가 한계치를 넘어 자아를 잃고 폭주한 각성자들입니다. 인류에게 치명적인 위협이 되며 격리 혹은 사살 대상입니다.</p></div>
+            </div>
+            <div class="dual-card">
+                <div class="dual-img-split" style="height: 450px;"><div class="img-half"><img src="https://i.imgur.com/HMSBNax.png"><div class="img-label">OUTLAW</div></div><div class="img-half"><img src="https://i.imgur.com/mjaKmop.png"><div class="img-label">SYNDICATE</div></div></div>
+                <div class="dual-text"><h3>VILLAIN SYNDICATE</h3><div class="divider"></div><p>H.A.L.O.의 질서를 거부하고 이능을 부당한 이득을 위해 사용하는 범죄 집단입니다. 지능적인 작전으로 사회 치안을 위협합니다.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>&copy; 2026 H.A.L.O. ALL RIGHTS RESERVED.</footer>
+
+    <script>
+        function openTab(tabName) {
+            const contents = document.getElementsByClassName("tab-content");
+            for (let content of contents) content.classList.remove("active");
+            const buttons = document.getElementsByClassName("tab-btn");
+            for (let btn of buttons) btn.classList.remove("active");
+            document.getElementById(tabName).classList.add("active");
+            event.currentTarget.classList.add("active");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        const logData = {
+            void: { title: '서울 보이드 사건', text: '2X08년 발생한 최초의 S급 게이트입니다. 당시 미비한 가이딩 체계로 인해 요원의 60%가 폭주한 기록입니다.' },
+            eclipse: { title: '청색 월식(Azure Eclipse)', text: '2X22년 전 세계에서 변이 게이트가 동시 발생한 사건입니다. 아스트라이아 시스템 고도화의 계기가 되었습니다.' },
+            whisper: { title: '팬텀 위스퍼', text: '2X25년 최초의 대규모 정신 오염 사건입니다. 가이드의 정신 방벽(Mental Shielding) 중요성이 부각되었습니다.' }
+        };
+
+        function showLog(element, key) {
+            const items = document.getElementsByClassName("dash-item");
+            for (let item of items) item.classList.remove("active");
+            element.classList.add("active");
+            document.getElementById("log-detail").innerHTML = `<h4>${logData[key].title}</h4><p>${logData[key].text}</p>`;
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById("navMenu");
+            menu.classList.toggle("active");
+            const btn = document.querySelector(".mobile-menu-btn");
+            if (menu.classList.contains("active")) {
+                btn.innerHTML = "✕";
+            } else {
+                btn.innerHTML = "☰";
+            }
+        }
+    </script>
+</body>
+</html>

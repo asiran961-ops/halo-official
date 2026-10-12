@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H.A.L.O. | 주요 시설</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Noto+Sans+KR:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* [1. 전역 스타일 및 변수] */
+        :root {
+            --ivory: #FDFDFD;
+            --navy: #0A192F;
+            --gold: #D4AF37;
+            --dark-navy: #050d1a;
+            --line-gold: rgba(212, 175, 55, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Montserrat', 'Noto Sans KR', sans-serif; 
+            background-color: var(--navy); color: var(--ivory);
+            overflow-x: hidden; line-height: 1.6; word-break: keep-all;
+        }
+
+        /* [2. 표준 헤더 - 정렬 보존형 수정] */
+        .halo-header {
+            position: fixed; top: 0; left: 0; width: 100%; height: 80px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(10, 25, 47, 0.9); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--line-gold); z-index: 2000;
+        }
+        .nav-container { 
+            width: 100%; max-width: 1440px; padding: 0 40px; 
+            display: flex; justify-content: space-between; align-items: center; 
+        }
+        .brand-name { font-weight: 800; color: var(--gold); letter-spacing: 5px; font-size: 22px; text-decoration: none; flex-shrink: 0; }
+        .nav-menu { display: flex; list-style: none; gap: 40px; }
+        .nav-menu a { text-decoration: none; color: var(--ivory); font-size: 15px; font-weight: 500; transition: 0.3s; opacity: 0.8; }
+        .nav-menu a:hover { color: var(--gold); opacity: 1; }
+
+        /* [요원증 발급 버튼만 숨기고 영역은 유지하여 정렬 보존] */
+        .user-area { width: 160px; display: flex; justify-content: flex-end; }
+        .reg-btn { 
+            display: none !important; /* 버튼 숨김 처리 */
+            width: 160px; background: transparent; color: var(--ivory); border: 1px solid var(--gold); 
+            padding: 10px 0; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 1px;
+            text-align: center; display: inline-block; transition: 0.3s;
+        }
+
+        /* [3. 히어로 및 탭 메뉴] */
+        .fac-hero {
+            padding-top: 180px; padding-bottom: 60px; text-align: center;
+            background: linear-gradient(to bottom, var(--dark-navy), var(--navy));
+        }
+        .fac-hero h1 { font-size: 3.5rem; letter-spacing: 12px; color: var(--gold); font-weight: 800; margin-bottom: 40px; }
+        .tab-menu { display: flex; justify-content: center; gap: 20px; }
+        .tab-btn {
+            background: transparent; color: var(--gold); border: 1px solid var(--gold);
+            padding: 15px 40px; font-family: inherit; font-weight: 800; letter-spacing: 2px;
+            cursor: pointer; transition: 0.4s; font-size: 16px;
+        }
+        .tab-btn.active { background: var(--gold); color: var(--navy); }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.8s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* [4. 상세 구역 공통 스타일] */
+        .detailed-section { padding: 180px 10% 120px; display: flex; gap: 80px; align-items: center; position: relative; margin-top: -1px; }
+        .detailed-section:nth-child(even) { flex-direction: row-reverse; }
+
+        .bg-bright { background-color: var(--ivory); color: var(--navy); }
+        .bg-mid { background-color: var(--navy); color: var(--ivory); }
+        .bg-deep { background-color: var(--dark-navy); color: var(--ivory); }
+
+        .floor-info { flex: 1; position: relative; }
+        .floor-label { 
+            font-size: 7.5rem; font-weight: 800; color: rgba(212, 175, 55, 0.1); 
+            position: absolute; top: -140px; left: -10px; z-index: 0; 
+            font-family: 'Montserrat'; white-space: nowrap; pointer-events: none;
+        }
+        .bg-bright .floor-label { color: rgba(10, 25, 47, 0.05); }
+
+        .info-content { position: relative; z-index: 1; }
+        .info-content h2 { font-size: 2.2rem; margin-bottom: 20px; color: var(--gold); letter-spacing: 1px; }
+        .bg-bright .info-content h2 { color: var(--navy); }
+        .info-content p { font-size: 1.05rem; opacity: 0.8; line-height: 1.9; margin-bottom: 30px; }
+
+        .floor-visual { flex: 1.2; height: 500px; border-radius: 4px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.4); border: 1px solid var(--line-gold); }
+        .floor-visual img { width: 100%; height: 100%; object-fit: cover; }
+
+        .v-line { width: 1px; height: 120px; background: linear-gradient(to bottom, var(--gold), transparent); margin: 0 auto; opacity: 0.3; }
+
+        /* [5. HALO Ark 그리드 시스템] */
+        .ark-container { padding: 80px 10%; }
+        .ark-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; max-width: 1300px; margin: 0 auto; }
+        .ark-card { background: rgba(253, 253, 253, 0.03); border: 1px solid var(--line-gold); border-radius: 8px; overflow: hidden; transition: 0.4s; }
+        .ark-card:hover { transform: translateY(-10px); border-color: var(--gold); }
+        .ark-img { height: 350px; overflow: hidden; background: #000; }
+        .ark-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+        .ark-text { padding: 40px; }
+        .ark-text span { color: var(--gold); font-size: 11px; letter-spacing: 2px; font-weight: 800; display: block; margin-bottom: 10px; }
+        .ark-text h3 { font-size: 1.8rem; margin-bottom: 15px; color: var(--ivory); }
+        .ark-text p { opacity: 0.7; font-size: 0.95rem; line-height: 1.8; }
+
+        footer { padding: 60px 10%; background-color: #050d1a; text-align: center; font-size: 12px; opacity: 0.4; letter-spacing: 2px; margin-top: -1px; }
+
+        /* [모바일 사이드바 버튼 숨김] */
+        .mobile-menu-btn { display: none; } 
+
+        /* ======== [모바일 최적화 패치] ======== */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block; background: none; border: none; color: var(--gold);
+                font-size: 24px; cursor: pointer; order: -1; margin-right: 15px;
+            }
+            .nav-container { display: flex; align-items: center; justify-content: flex-start; padding: 0 20px; }
+            .brand-name { flex-grow: 1; text-align: left; font-size: 18px !important; }
+            .nav-menu {
+                display: none; position: fixed; top: 80px; left: 0; width: 100%;
+                background: rgba(10, 25, 47, 0.98); flex-direction: column;
+                padding: 30px; border-bottom: 1px solid var(--line-gold); z-index: 1500;
+            }
+            .nav-menu.active { display: flex !important; } 
+            .nav-menu li { margin: 15px 0; border-bottom: 1px solid rgba(212, 175, 55, 0.1); padding-bottom: 10px; }
+
+            .fac-hero { padding: 120px 20px 30px !important; }
+            .fac-hero h1 { font-size: 2rem !important; letter-spacing: 5px !important; margin-bottom: 30px; }
+            .tab-menu { flex-direction: column; padding: 0 20px; gap: 10px; }
+            .tab-btn { width: 100%; font-size: 13px; padding: 15px; border-bottom: 1px solid rgba(253, 253, 253, 0.1); }
+
+            .detailed-section { padding: 60px 20px !important; gap: 30px !important; flex-direction: column !important; text-align: center; }
+            .floor-label { font-size: 4rem !important; top: -50px !important; left: 50% !important; transform: translateX(-50%) !important; }
+            .info-content h2 { font-size: 1.6rem !important; margin-bottom: 15px !important; }
+            .info-content p { font-size: 0.95rem !important; line-height: 1.7; margin-bottom: 20px; }
+            .floor-visual { height: 250px !important; width: 100%; }
+            .v-line { height: 60px !important; }
+
+            .ark-container { padding: 40px 20px !important; }
+            .ark-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
+            .ark-img { height: 200px !important; }
+            .ark-text { padding: 25px 20px !important; }
+            .ark-text h3 { font-size: 1.4rem !important; margin-bottom: 10px !important; }
+            .ark-text p { font-size: 0.9rem !important; }
+            
+            .user-area { display: none; } /* 모바일에서는 공간 확보 해제 */
+        }
+    </style>
+</head>
+<body>
+
+    <header class="halo-header">
+        <nav class="nav-container">
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            
+            <a href="index.html" class="brand-name">H.A.L.O.</a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">소개</a></li>
+                <li><a href="system.html">시스템 가이드</a></li>
+                <li><a href="divisions.html">부서 및 조직 안내</a></li>
+                <li><a href="facilities.html" style="color: var(--gold); opacity: 1;">주요 시설</a></li>
+            </ul>
+
+            <div class="user-area">
+                <a href="register.html" class="reg-btn">요원증 발급하기</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="fac-hero">
+        <h1>INFRASTRUCTURE</h1>
+        <div class="tab-menu">
+            <button class="tab-btn active" onclick="openTab('core')">HALO CORE (본부)</button>
+            <button class="tab-btn" onclick="openTab('ark')">HALO Ark (기숙사)</button>
+        </div>
+    </main>
+
+    <div id="core" class="tab-content active">
+        <section class="detailed-section bg-bright">
+            <div class="floor-info">
+                <div class="floor-label">15-20F</div>
+                <div class="info-content">
+                    <h2>THE CROWN: 전략 본부</h2>
+                    <p>본부의 최상층부로 국장실과 전략 상황실이 위치합니다. 전 세계 게이트 파동을 실시간 모니터링하며 최종 작전을 승인하는 컨트롤 타워입니다.</p>
+                </div>
+            </div>
+            <div class="floor-visual"><img src="https://i.imgur.com/gveWqFo.jpeg" alt="The Crown"></div>
+        </section>
+
+        <section class="detailed-section bg-bright">
+            <div class="floor-info">
+                <div class="floor-label">10-14F</div>
+                <div class="info-content">
+                    <h2>RESEARCH & MEDICAL</h2>
+                    <p>M.R.I. 분과의 연구 및 의료 구역입니다. 각성자 전용 나노 슈트 개발과 파장 정화 기술 연구, 부상 요원 치료가 이루어집니다.</p>
+                </div>
+            </div>
+            <div class="floor-visual"><img src="https://i.imgur.com/ELjZFP5.jpeg" alt="Research"></div>
+        </section>
+
+        <section class="detailed-section bg-bright">
+            <div class="floor-info">
+                <div class="floor-label">05-09F</div>
+                <div class="info-content">
+                    <h2>OPERATIONS BASE</h2>
+                    <p>각 분과의 행정 실무 및 작전 브리핑이 수행되는 구역입니다. 실시간 데이터 분석과 요원 인사 관리 등 본부 운영의 실무를 담당합니다.</p>
+                </div>
+            </div>
+            <div class="floor-visual"><img src="https://i.imgur.com/NUqN7GG.jpeg" alt="Operations"></div>
+        </section>
+
+        <section class="detailed-section bg-bright">
+            <div class="floor-info">
+                <div class="floor-label">02-04F</div>
+                <div class="info-content">
+                    <h2>EDUCATION ACADEMY</h2>
+                    <p>신입 각성자들의 기초 교육과 능력 제어 훈련 구역입니다. 가상 현실(VR)을 이용한 게이트 시뮬레이션 환경을 제공합니다.</p>
+                </div>
+            </div>
+            <div class="floor-visual"><img src="https://i.imgur.com/cGitamB.png" alt="Academy"></div>
+        </section>
+
+        <section class="detailed-section bg-bright">
+            <div class="floor-info">
+                <div class="floor-label">01F</div>
+                <div class="info-content">
+                    <h2>GRAND LOBBY</h2>
+                    <p>시민과 요원이 처음 마주하는 개방형 홀입니다. 아스트라이아 시스템의 안내와 전 구역 보안 스캔 게이트가 운영됩니다.</p>
+                </div>
+            </div>
+            <div class="floor-visual"><img src="https://i.imgur.com/oGX0BUO.png" alt="Lobby"></div>
+        </section>
+
+        <div class="v-line"></div>
+
+        <section class="detailed-section bg-mid">
+            <div class="floor-info">
+                <div class="floor-label">B01-03F</div>
+                <div class="info-content">
+                    <h2>TACTICAL BASE</h2>
+                    <p>G.R.D. 현장 요원들의 출동 기지입니다. 전술 차량 및 헬기 격납고와 무기고가 배치되어 즉각적인 대응이 가능합니다.</p>
+                </div>
+            </div>
+            <div class="floor-visual"><img src="https://i.imgur.com/Sb9a3v9.jpeg" alt="Tactical Base"></div>
+        </section>
+
+        <section class="detailed-section bg-mid">
+            <div class="floor-info">
+                <div class="floor-label">B04-07F</div>
+                <div class="info-content">
+                    <h2>ZENITH TRAINING</h2>
+                    <p>센티넬 전용 실전 훈련장입니다. 연마된 흑요석 재질 벽면이 충격을 흡수하며, 무진동 설계가 적용된 고강도 훈련 공간입니다.</p>
+                </div>
+            </div>
+            <div class="floor-visual"><img src="https://i.imgur.com/4YgOpy7.jpeg" alt="Training Center"></div>
+        </section>
+
+        <section class="detailed-section bg-deep">
+            <div class="floor-info">
+                <div class="floor-label">B08-10F</div>
+                <div class="info-content">
+                    <h2>THE VAULT</h2>
+                    <p>빌런 및 고위험 각성자 수용 구역입니다. 강력한 파장 억제 장치가 가동되며, B.A.T. 요원들의 철저한 보안 감시가 이루어집니다.</p>
+                </div>
+            </div>
+            <div class="floor-visual"><img src="https://i.imgur.com/wu1Twjv.jpeg" alt="The Vault"></div>
+        </section>
+
+        <section class="detailed-section bg-deep">
+            <div class="floor-info">
+                <div class="floor-label">B11F</div>
+                <div class="info-content">
+                    <h2>ASTRAIA CORE</h2>
+                    <p>본부의 최심부인 심장부입니다. 자가 발전 동력핵과 메인 서버가 위치하여 본부 전체의 인프라를 실시간 통제합니다.</p>
+                </div>
+            </div>
+            <div class="floor-visual"><img src="https://i.imgur.com/47uhO5t.png" alt="Astraia Core"></div>
+        </section>
+    </div>
+
+    <div id="ark" class="tab-content">
+        <div class="ark-container">
+            <div class="ark-grid">
+                <div class="ark-card" style="border: 1px solid var(--gold);">
+                    <div class="ark-img"><img src="https://i.imgur.com/gnepBk9.png" alt="A-Block"></div>
+                    <div class="ark-text">
+                        <span>PRIME WING (S-A RANK)</span>
+                        <h3>A-Block: The Sanctuary</h3>
+                        <p>최상위 요원을 위한 독립형 펜트하우스입니다. 개인 전용 가이딩 룸과 인피니티 풀, 홀로그램 뷰 시스템이 완비되어 있습니다.</p>
+                    </div>
+                </div>
+
+                <div class="ark-card">
+                    <div class="ark-img"><img src="https://i.imgur.com/Goc6Zbb.png" alt="B-Block"></div>
+                    <div class="ark-text">
+                        <span>STANDARD WING (B-C RANK)</span>
+                        <h3>B-Block: Professional Suite</h3>
+                        <p>정예 및 실무 요원들을 위한 호텔형 스위트입니다. 등급별 최적화된 동선과 파장 흡수 패널이 장착된 전용 침실을 제공합니다.</p>
+                    </div>
+                </div>
+
+                <div class="ark-card">
+                    <div class="ark-img"><img src="https://i.imgur.com/VzwKaZk.png" alt="C-Block"></div>
+                    <div class="ark-text">
+                        <span>BASIC WING (D-F RANK)</span>
+                        <h3>C-Block: Standard Suite</h3>
+                        <p>하위 등급 및 지원 파트 요원들을 위한 정갈한 호텔식 주거 구역입니다. 합리적이고 쾌적한 공간 구성과 기본 파장 안정 시스템을 갖추고 있습니다.</p>
+                    </div>
+                </div>
+
+                <div class="ark-card" style="background: var(--dark-navy);">
+                    <div class="ark-img"><img src="https://i.imgur.com/ov4kzO9.jpeg" alt="Shuttle"></div>
+                    <div class="ark-text">
+                        <span>TRANSPORTATION</span>
+                        <h3>Ark-Core Shuttle</h3>
+                        <p>주거 블록 전체를 본부와 연결하는 자기부상 지하 셔틀입니다. 본부까지 3분 내 도달 가능한 전용 Transit 시스템입니다.</p>
+                    </div>
+                </div>
+
+                <div class="ark-card">
+                    <div class="ark-img"><img src="https://i.imgur.com/EPxQVR1.jpeg" alt="Eden"></div>
+                    <div class="ark-text">
+                        <span>COMMUNITY</span>
+                        <h3>Eden: 가이드 정원</h3>
+                        <p>거대한 유리 돔 아래 조성된 인공 숲입니다. 가이드 파장 증폭 장치가 매립되어 산책만으로도 가벼운 정화 효과를 제공합니다.</p>
+                    </div>
+                </div>
+
+                <div class="ark-card">
+                    <div class="ark-img"><img src="https://i.imgur.com/R5JGDV2.jpeg" alt="Oasis"></div>
+                    <div class="ark-text">
+                        <span>COMMUNITY</span>
+                        <h3>The Oasis: 요원 라운지</h3>
+                        <p>계급을 떠나 자유로운 소통이 가능한 중립 구역입니다. 카페테리아와 도서관 등이 완비된 아크의 중심지입니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 H.A.L.O. (High-level Awakening Liaison Organization). ALL RIGHTS RESERVED.
+    </footer>
+
+    <script>
+        function openTab(tabName) {
+            const contents = document.getElementsByClassName("tab-content");
+            for (let content of contents) content.classList.remove("active");
+
+            const buttons = document.getElementsByClassName("tab-btn");
+            for (let btn of buttons) btn.classList.remove("active");
+
+            document.getElementById(tabName).classList.add("active");
+            event.currentTarget.classList.add("active");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById("navMenu");
+            menu.classList.toggle("active");
+            
+            const btn = document.querySelector(".mobile-menu-btn");
+            if (menu.classList.contains("active")) {
+                btn.innerHTML = "✕";
+            } else {
+                btn.innerHTML = "☰";
+            }
+        }
+    </script>
+</body>
+</html>

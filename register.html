@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H.A.L.O. | 요원증 발급 센터</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Noto+Sans+KR:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --navy: #0A192F; --dark: #050d1a; --gold: #D4AF37; --ivory: #FDFDFD;
+            --line: rgba(212, 175, 55, 0.2);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: var(--navy); color: var(--ivory);
+            font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+            display: flex; align-items: center; justify-content: center;
+            min-height: 100vh; padding: 20px;
+        }
+
+        .terminal-box {
+            width: 100%; max-width: 800px; padding: 40px;
+            background: rgba(253, 253, 253, 0.02); border: 1px solid var(--line);
+            border-radius: 8px; backdrop-filter: blur(20px);
+        }
+
+        .step { display: none; text-align: center; animation: fadeIn 0.5s ease; }
+        .step.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { color: var(--gold); letter-spacing: 3px; margin-bottom: 30px; font-weight: 800; }
+
+        /* [1. 입력 폼 스타일] */
+        .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: left; margin-bottom: 25px; }
+        .input-group { margin-bottom: 10px; }
+        .input-group label { display: block; font-size: 11px; color: var(--gold); margin-bottom: 5px; font-weight: 700; }
+        .input-group label span { color: #ff4d4d; }
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%; background: #112240; border: 1px solid var(--line); padding: 10px;
+            color: #fff; font-family: inherit; outline: none; font-size: 14px;
+        }
+        .input-group select option { background: var(--navy); color: #fff; }
+        .full-width { grid-column: span 2; }
+
+        .btn-submit {
+            width: 100%; padding: 15px; background: var(--gold); border: none;
+            color: var(--navy); font-weight: 800; cursor: pointer; transition: 0.3s;
+            letter-spacing: 2px; border-radius: 4px;
+        }
+
+        /* [2. 로딩 애니메이션] */
+        .loader { width: 60px; height: 60px; border: 3px solid var(--gold); border-radius: 50%; margin: 0 auto 20px; position: relative; animation: pulse 2s infinite; }
+        .scan-bar { width: 100%; height: 2px; background: var(--gold); position: absolute; top: 0; animation: scan 2s infinite linear; }
+        @keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+        /* [3. 요원증 결과물 디자인] */
+        .id-card-capture {
+            width: 600px; background: #fff; color: #000; border-radius: 15px;
+            overflow: hidden; margin: 0 auto 30px; border: 2px solid #000;
+            text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .card-header {
+            background: #000080;
+            padding: 15px 25px; display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 2px solid #000;
+        }
+        .card-header .logo-text { font-size: 32px; font-weight: 900; color: #FFD700; letter-spacing: 2px; }
+        .card-header .reg-num { font-size: 14px; font-weight: 700; color: #FFD700; font-family: monospace; }
+
+        .card-body { padding: 30px; display: flex; gap: 30px; background: #fff; }
+        .card-photo {
+            width: 160px; height: 210px; border: 3px solid #000;
+            background: #eee; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .card-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .card-photo .no-img { font-size: 12px; font-weight: 800; color: #999; text-align: center; }
+
+        .card-info { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+        .info-row { border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        .info-label { font-size: 10px; font-weight: 800; color: #666; margin-bottom: 2px; }
+        .info-value { font-size: 18px; font-weight: 700; color: #000; }
+
+        .action-group { display: flex; gap: 10px; margin-top: 20px; }
+        .btn-action { flex: 1; padding: 15px; font-weight: 800; cursor: pointer; border-radius: 4px; text-decoration: none; text-align: center; }
+        .btn-down { background: var(--ivory); color: #000; border: none; }
+        .btn-exit { background: var(--gold); color: #000; border: none; }
+
+        @media (max-width: 768px) {
+            .id-card-capture { width: 100%; }
+            .card-body { flex-direction: column; align-items: center; }
+            .card-photo { width: 140px; height: 180px; }
+            .input-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="terminal-box">
+        
+        <div class="step active" id="step-form">
+            <h2>ID CARD ISSUANCE</h2>
+            <div class="input-grid">
+                <div class="input-group">
+                    <label>성명 (이름) <span style="font-size: 0.8em; color: var(--gold); font-weight: 400;">(또는 코드네임 필수)</span></label>
+                    <input type="text" id="nameIn" placeholder="본명을 입력하십시오">
+                </div>
+                <div class="input-group">
+                    <label>코드네임 <span style="font-size: 0.8em; color: var(--gold); font-weight: 400;">(또는 성명 필수)</span></label>
+                    <input type="text" id="codeIn" placeholder="코드네임을 입력하십시오">
+                </div>
+
+                <div class="input-group">
+                    <label>각성 유형<span>*</span></label>
+                    <select id="typeIn" onchange="checkType()">
+                        <option value="SENTINEL">센티넬 (SENTINEL)</option>
+                        <option value="GUIDE">가이드 (GUIDE)</option>
+                        <option value="REGULAR AGENT">일반 요원 (AGENT)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>등급 (S+ ~ F)</label>
+                    <input type="text" id="rankIn" placeholder="미입력 시 랜덤 배정">
+                </div>
+
+                <div class="input-group">
+                    <label>소속 부서<span>*</span></label>
+                    <select id="deptIn">
+                        <option value="RANDOM">시스템 임의 배정</option>
+                        <option value="현장 대응팀 (G.R.D.)" id="grdOpt">현장 대응팀 (G.R.D.)</option>
+                        <option value="추적/교화팀 (V.C.C.)">추적/교화팀 (V.C.C.)</option>
+                        <option value="복구/의료지원팀 (M.R.I.)">복구/의료지원팀 (M.R.I.)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>나이 / 성별<span>*</span></label>
+                    <input type="text" id="bioIn" placeholder="예: 29 / 남성">
+                </div>
+
+                <div class="input-group full-width">
+                    <label>보유 이능</label>
+                    <input type="text" id="abilityIn" placeholder="미입력 시 삭제">
+                </div>
+
+                <div class="input-group full-width">
+                    <label>프로필 사진 등록</label>
+                    <input type="file" id="photoIn" accept="image/*" onchange="previewImg(this)">
+                </div>
+            </div>
+            <button class="btn-submit" onclick="startProcess()">요원증 발급 승인</button>
+        </div>
+
+        <div class="step" id="step-load">
+            <div class="loader"><div class="scan-bar"></div></div>
+            <h2>DATA SYNCING...</h2>
+            <p style="opacity: 0.7;">아스트라이아 시스템이 보안 등급을 확인 중입니다.</p>
+        </div>
+
+        <div class="step" id="step-result">
+            <h2 style="margin-bottom: 20px;">요원증 발급이 완료되었습니다!</h2>
+            
+            <div class="id-card-capture" id="cardArea">
+                <div class="card-header">
+                    <div class="logo-text">H.A.L.O.</div>
+                    <div class="reg-num" id="resId">HA-XXXX-XXX</div>
+                </div>
+                <div class="card-body">
+                    <div class="card-photo" id="resPhotoBox">
+                        <div class="no-img">PHOTO</div>
+                    </div>
+                    <div class="card-info">
+                        <div class="info-row">
+                            <div class="info-label">CODENAME | NAME</div>
+                            <div class="info-value" id="resName">-</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">TYPE | RANK</div>
+                            <div class="info-value" id="resTypeRank">-</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">AGE | GENDER</div>
+                            <div class="info-value" id="resBio">-</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">DEPARTMENT</div>
+                            <div class="info-value" id="resDept">-</div>
+                        </div>
+                        <div class="info-row" id="resAbilityRow">
+                            <div class="info-label">ABILITY</div>
+                            <div class="info-value" id="resAbility">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-group">
+                <button class="btn-action btn-down" onclick="downloadID()">이미지 다운로드</button>
+                <a href="index.html" class="btn-action btn-exit">종료</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let uploadedImg = null;
+
+        function checkType() {
+            const type = document.getElementById('typeIn').value;
+            const grdOpt = document.getElementById('grdOpt');
+            if(type === "REGULAR AGENT") {
+                grdOpt.disabled = true;
+                if(document.getElementById('deptIn').value === "현장 대응팀 (G.R.D.)") {
+                    document.getElementById('deptIn').value = "RANDOM";
+                }
+            } else {
+                grdOpt.disabled = false;
+            }
+        }
+
+        function previewImg(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => uploadedImg = e.target.result;
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function generateId() {
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            let p1 = "", p2 = "";
+            for (let i=0; i<4; i++) p1 += chars.charAt(Math.floor(Math.random() * chars.length));
+            for (let i=0; i<3; i++) p2 += chars.charAt(Math.floor(Math.random() * chars.length));
+            return `HA-${p1}-${p2}`;
+        }
+
+        function startProcess() {
+            const name = document.getElementById('nameIn').value.trim();
+            const codename = document.getElementById('codeIn').value.trim();
+            const bio = document.getElementById('bioIn').value.trim();
+            
+            // 수정된 검증 로직: 성명이나 코드네임 중 하나라도 존재해야 함
+            if(!(name || codename) || !bio) {
+                alert("성명 또는 코드네임 중 하나는 반드시 입력해야 하며, 나이/성별 또한 필수 항목입니다.");
+                return;
+            }
+
+            document.getElementById('step-form').classList.remove('active');
+            document.getElementById('step-load').classList.add('active');
+
+            setTimeout(() => {
+                const type = document.getElementById('typeIn').value;
+                let rank = document.getElementById('rankIn').value.trim();
+                let dept = document.getElementById('deptIn').value;
+                const ability = document.getElementById('abilityIn').value.trim();
+
+                if(!rank) {
+                    const ranks = ["S+", "S", "A", "B", "C", "D", "E", "F"];
+                    rank = ranks[Math.floor(Math.random() * ranks.length)];
+                }
+
+                if(dept === "RANDOM") {
+                    let depts = ["추적/교화팀 (V.C.C.)", "복구/의료지원팀 (M.R.I.)"];
+                    if(type !== "REGULAR AGENT") depts.push("현장 대응팀 (G.R.D.)");
+                    dept = depts[Math.floor(Math.random() * depts.length)];
+                }
+
+                document.getElementById('resId').innerText = generateId();
+                document.getElementById('resBio').innerText = bio;
+                document.getElementById('resDept').innerText = dept;
+                document.getElementById('resTypeRank').innerText = `${type} | ${rank}`;
+
+                // 이름 및 코드네임 표시 로직 최적화
+                if(codename && name) {
+                    document.getElementById('resName').innerText = `${codename} | ${name}`;
+                } else {
+                    document.getElementById('resName').innerText = codename || name;
+                }
+
+                if(ability) {
+                    document.getElementById('resAbilityRow').style.display = 'block';
+                    document.getElementById('resAbility').innerText = ability;
+                } else {
+                    document.getElementById('resAbilityRow').style.display = 'none';
+                }
+
+                const photoBox = document.getElementById('resPhotoBox');
+                if(uploadedImg) photoBox.innerHTML = `<img src="${uploadedImg}">`;
+                else photoBox.innerHTML = `<div class="no-img">PHOTO</div>`;
+
+                document.getElementById('step-load').classList.remove('active');
+                document.getElementById('step-result').classList.add('active');
+            }, 3000);
+        }
+
+        function downloadID() {
+            const card = document.getElementById('cardArea');
+            html2canvas(card, { scale: 2 }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'HALO_AGENT_ID.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+    </script>
+</body>
+</html>
