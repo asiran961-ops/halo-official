@@ -30,11 +30,11 @@ function start(){clearInterval(heroTimer);if(!paused&&!reduced.matches)heroTimer
 draw();start();root.append(box('statusbar',box('wrap status-inner',add(make('span'),make('i',null,'status-dot'),document.createTextNode('공개 정보 포털')),make('span','기관 안내 · 요원 명부 · 시설 정보'),make('span','ASTRAIA / H.A.L.O.'))));
 section('INFORMATION PORTAL','',[grid([
 card('ORGANIZATION','조직 안내','H.A.L.O.의 주요 부서와 역할',world+'organizations/grd.webp','#organization'),
-card('PERSONNEL','요원 명부','공개된 요원 프로필 열람',chars+'blank/blank_official_portrait.webp','#personnel'),
+card('PERSONNEL','요원 명부','공개된 요원 프로필 열람',world+'shortcuts/personnel-directory.webp','#personnel'),
 card('SYSTEM','시스템 가이드','각성자, 가이딩 및 게이트',world+'gates/class-ex.webp','#system'),
 card('FACILITIES','시설 안내','CORE 및 ARK',world+'facilities/core/operations-base.webp','#facilities'),
 card('ARCHIVE','역사 기록','세계관 주요 사건과 연혁',world+'backgrounds/archive-background-a.webp','#archive'),
-card('ISSUANCE','요원증 발급','나만의 가상 요원증 만들기',world+'uniforms/guide-male.webp','#issuance')])]);
+card('ISSUANCE','요원증 발급','나만의 가상 요원증 만들기',world+'shortcuts/agent-id-issuance.webp','#issuance')])]);
 section('CORE & ARK','본부 및 주거 시설',[box('feature-grid',feature('HEADQUARTERS','H.A.L.O. CORE','본부 및 주요 작전 시설','facilities/core/the-crown.webp','#facilities/core'),feature('RESIDENCE','H.A.L.O. ARK','주거 블록 및 커뮤니티','facilities/ark/the-oasis.webp','#facilities/ark'))],null,true);
 section('PERSONNEL ARCHIVE','',[grid(D.staff.slice(0,4).map(staffCard),true)],'#personnel');
 }
