@@ -48,11 +48,14 @@
     "assets/images/world/organizations/grd.webp",
     "assets/images/world/organizations/mri.webp",
     "assets/images/world/organizations/vcc.webp",
+    "assets/images/world/shortcuts/agent-id-issuance.webp",
+    "assets/images/world/shortcuts/personnel-directory.webp",
+    "assets/images/world/system/agent.webp",
+    "assets/images/world/system/guide.webp",
+    "assets/images/world/system/sentinel.webp",
     "assets/images/world/uniforms/guide-female.webp",
     "assets/images/world/uniforms/guide-male.webp",
     "assets/images/world/uniforms/sentinel-female.webp",
-    "assets/images/world/uniforms/sentinel-male.webp",
-    "assets/images/world/shortcuts/personnel-directory.webp",
-    "assets/images/world/shortcuts/agent-id-issuance.webp"
+    "assets/images/world/uniforms/sentinel-male.webp"
   ]
 }
